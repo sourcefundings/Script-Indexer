@@ -1,5 +1,5 @@
 --[[
-    ScriptFinder v2 — Studio-style script browser, global search & editor
+    Script Indexer — Studio-style script browser, global search & editor
     Run in an executor with decompile()/getscriptbytecode() support.
     Made in collaboration with Claude
 
@@ -158,11 +158,11 @@ end
 
 -- ================= ROOT GUI =================
 local parentGui = (gethui and gethui()) or player:WaitForChild("PlayerGui")
-local old = parentGui:FindFirstChild("ScriptFinder")
+local old = parentGui:FindFirstChild("Script-Indexer")
 if old then old:Destroy() end
 
 local gui = new("ScreenGui", {
-    Name = "ScriptFinder", ResetOnSpawn = false, IgnoreGuiInset = true,
+    Name = "Script-Indexer", ResetOnSpawn = false, IgnoreGuiInset = true,
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 50, Parent = parentGui,
 })
 
@@ -858,9 +858,9 @@ local function saveActive()
     local fileName
     if not wrote and writefile then
         pcall(function()
-            if makefolder and not (isfolder and isfolder("ScriptFinder")) then makefolder("ScriptFinder") end
+            if makefolder and not (isfolder and isfolder("Script-Indexer")) then makefolder("Script-Indexer") end
         end)
-        local f = "ScriptFinder/" .. (string.gsub(entry.path, "[^%w%._%-]", "_")) .. ".lua"
+        local f = "Script-Indexer/" .. (string.gsub(entry.path, "[^%w%._%-]", "_")) .. ".lua"
         if pcall(writefile, f, tab.text) then fileName = f end
     end
     if wrote or fileName then
